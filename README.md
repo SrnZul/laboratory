@@ -25,6 +25,21 @@ npm start                 # http://localhost:3000
 - Харилцагч бүрийн нэвтрэх кодыг `data/credentials-*.csv` файлд хадгална. Энэ файлыг харилцагчдад тарааж дуусаад устгана уу.
 - Админы нууц үгийг терминалд хэвлэнэ (`.env` дотор `ADMIN_PASSWORD` өгөөгүй бол санамсаргүй үүсгэнэ).
 
+## Сервер платформд байршуулах
+
+Платформын орчны хувьсагч нэмж тохируулна (жишээ: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `ADMIN_PASSWORD`, `APP_URL`, `PUBLIC_API_URL`, `N8N_CHAT_WEBHOOK_URL`, `N8N_SHARED_SECRET`). `.env` файлыг платформын environment-р сольж болно.
+
+**Node.js platform**
+- Build command: `npm ci`
+- Start command: `npm start`
+- `PORT` орчны хувьсагчийг платформ автоматаар өгнө.
+- Сервер `0.0.0.0` хаягаар бүх сүлжээнээс хүлээж авна.
+
+**Docker platform**
+- Dockerfile автоматаар ашиглана.
+- Start command: Dockerfile дээрх `node --no-warnings=ExperimentalWarning server/index.js` (platform албадан override хийхгүй бол).
+- Persistent storage: `/app/data` хавтас (SQLite өгөгдөл, шифрийн түлхүүр).
+
 Excel-ийг дараа нь гараар импортлох: `npm run import -- "файл.xlsx"`, эсвэл админ цэсний **Дээжийн бүртгэл → Excel импорт**. Аль хэдийн байгаа бүртгэлийн дугаартай дээжийг алгасна.
 
 ## Админы ажлын дараалал

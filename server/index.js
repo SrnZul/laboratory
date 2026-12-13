@@ -16,6 +16,7 @@ import { mailConfigured, sendMessageNotification, sendResultNotification, isVali
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, '..');
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
 const SESSION_HOURS = 12;
 
 export const STATUSES = ['Хүлээн авсан', 'Шинжилж байна', 'Хариу гарсан'];
@@ -1065,4 +1066,4 @@ app.use((err, _req, res, _next) => {
 });
 
 initStandards();
-app.listen(PORT, () => console.log(`Лабораторийн систем: http://localhost:${PORT}`));
+app.listen(PORT, HOST, () => console.log(`Лабораторийн систем: http://${HOST}:${PORT}`));
